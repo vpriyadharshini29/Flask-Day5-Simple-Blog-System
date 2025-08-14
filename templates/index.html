@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>Blog</title></head>
+<body>
+<h1>Blog</h1>
+<form action="/add" method="POST">
+    <input name="title" placeholder="Title" required>
+    <textarea name="content" placeholder="Content" required></textarea>
+    <input name="author" placeholder="Author" required>
+    <button type="submit">Add Post</button>
+</form>
+<hr>
+{% for post in posts %}
+    <h2>{{ post.title }} ({{ post.author }})</h2>
+    <p>{{ post.content }}</p>
+    <form action="/update/{{ post.id }}" method="POST">
+        <input name="title" value="{{ post.title }}">
+        <textarea name="content">{{ post.content }}</textarea>
+        <input name="author" value="{{ post.author }}">
+        <button type="submit">Update</button>
+    </form>
+    <a href="/delete/{{ post.id }}">Delete</a>
+    <hr>
+{% endfor %}
+</body>
+</html>
